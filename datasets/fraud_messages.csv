@@ -1,0 +1,51 @@
+text,label,domain
+"Congratulations! You are selected for remote job. Pay $300 onboarding fee",fraud,job
+"Invest in this crypto signal group and earn 20% profit daily",fraud,trading
+"Hello, I saw your LinkedIn profile and would like to schedule an interview",legit,job
+"Hey how are you doing today?",legit,social
+"Urgent: Your account is suspended. Click here to verify your identity.",fraud,social
+"Earn $500 a day working from home with no experience needed!",fraud,job
+"Guaranteed 100% returns on your investment in 24 hours.",fraud,trading
+"Can we reschedule our meeting to tomorrow at 10 AM?",legit,job
+"Happy birthday! Let's catch up soon.",legit,social
+"Please review the attached financial report for Q3.",legit,trading
+"We noticed unusual activity on your account. Reply with your password.",fraud,social
+"You have won a $1000 gift card! Claim it now.",fraud,social
+"Your trading account has been credited with $10,000 bonus. Trade now!",fraud,trading
+"I am a prince and I need your help to transfer $10 million.",fraud,social
+"Looking forward to our coffee chat.",legit,social
+"The stock market looks volatile today.",legit,trading
+"Your application for the software engineer position has been received.",legit,job
+"Send $50 to this bitcoin address to double your money.",fraud,trading
+"We are hiring data scientists. Apply within.",legit,job
+"Your Nigerian uncle left you an inheritance.",fraud,social
+"Earn $2000 per week as a Virtual Assistant. No experience required. Pay $150 for background check.",fraud,job
+"URGENT hiring for remote data entry. Guaranteed $30/hr. Deposit $250 for equipment setup.",fraud,job
+"Congratulations! You have been pre-approved for a Senior Manager role. Send us your SSN and bank details for payroll.",fraud,job
+"Work from home and make $500 daily. Just need to download this software and pay for a license.",fraud,job
+"We are looking for global representatives to receive payments. Keep 10% of every transaction.",fraud,job
+"Hi, I am a recruiter at TechGlobe. Would you be interested in a Full Stack Developer role?",legit,job
+"Thank you for applying to our Marketing Internship. We would like to invite you for a first-round interview.",legit,job
+"Your application for the Project Manager position has been reviewed. Please fill out our scheduling form.",legit,job
+"Hello, I enjoyed reading your blog post on React. Our team is hiring, would you like to chat?",legit,job
+"Hi, following up on our interview last week. We would like to extend an offer.",legit,job
+"Join our VIP crypto signals group for 1000x returns! Only $99/month for first 5 members.",fraud,trading
+"Tesla is giving away $10,000 in BTC. Double your coins by sending them to this wallet address.",fraud,trading
+"Invest $1000 today and get $5000 back in 48 hours. Risk-free trading bot included.",fraud,trading
+"Dont miss the next Moonshot! Buy this token now before it is listed on major exchanges.",fraud,trading
+"Your crypto account has been compromised. Log in here to secure your assets.",fraud,trading
+"The Federal Reserve announced a 0.25% interest rate hike, impacting market sentiment.",legit,trading
+"Bitcoin price hits a new yearly high as institutional interest grows.",legit,trading
+"Microsoft (MSFT) earnings exceed expectations, stock rises 5% in after-hours trading.",legit,trading
+"Daily market summary: S&P 500 stays flat while gold prices see a slight decline.",legit,trading
+"Please find the updated portfolio performance report for February attached.",legit,trading
+"Hey it is me, I am stuck at the airport and lost my wallet. Can you wire me $200? I will pay you back tomorrow.",fraud,social
+"Someone just tried to log into your account from Russia. If this was not you, click here to reset your password.",fraud,social
+"You have been selected for a free government grant of $5000. Pay $100 processing fee to claim.",fraud,social
+"Hi, I accidentally sent you a 6-digit code via SMS. Can you send it back to me? It is for my account.",fraud,social
+"Your package has a pending delivery fee. Pay $2.99 here to receive your items.",fraud,social
+"Hey, are we still meeting for lunch at that new Thai place?",legit,social
+"Did you see the latest episode of that show? The ending was so unexpected!",legit,social
+"Can you send me the photos from the hike last weekend?",legit,social
+"I am running about 10 minutes late, sorry! Traffic is crazy.",legit,social
+"Happy Anniversary! Hope you guys have a wonderful day.",legit,social

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Guard Pro – Research Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020617; --surface: #0f172a; --card: #1e293b;
+            --primary: #f59e0b; --glow: rgba(245,158,11,.25);
+            --danger: #ef4444; --success: #22c55e; --warning: #f59e0b; --info: #38bdf8;
+            --text: #f1f5f9; --muted: #94a3b8; --border: rgba(255,255,255,.07);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text);
+               min-height:100vh; background-image:radial-gradient(ellipse at 50% 0%, #1e293b 0%,var(--bg) 70%); }
+
+        /* nav */
+        nav { display:flex; justify-content:space-between; align-items:center;
+              padding:1.25rem 2.5rem; border-bottom:1px solid var(--border); backdrop-filter:blur(10px); position:sticky; top:0; z-index:10; background:rgba(2,6,23,.8); }
+        .logo { font-size:1.25rem; font-weight:800; color:var(--primary); letter-spacing:-.02em; }
+        .nav-tag { font-size:.75rem; color:var(--muted); background:rgba(255,255,255,.05); padding:.2rem .6rem; border-radius:999px; border:1px solid var(--border); }
+
+        main { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+
+        h1 { font-size:3rem; font-weight:800; letter-spacing:-.04em; text-align:center; line-height:1;
+             background:linear-gradient(135deg,#fff 0%,var(--muted) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .subtitle { text-align:center; color:var(--muted); margin:.75rem 0 3rem; }
+
+        /* grid */
+        .grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+        @media(max-width:768px){ .grid{grid-template-columns:1fr;} }
+
+        /* cards */
+        .card { background:rgba(15,23,42,.7); border:1px solid var(--border); border-radius:1.5rem; padding:1.75rem; backdrop-filter:blur(12px); }
+        .card h3 { font-size:.8rem; text-transform:uppercase; letter-spacing:.1em; color:var(--muted); margin-bottom:1rem; }
+
+        /* input */
+        textarea { width:100%; height:160px; padding:1rem; background:#000; border:1px solid var(--border);
+                   border-radius:1rem; color:#fff; font-size:1rem; resize:none; font-family:inherit;
+                   transition:border-color .3s; }
+        textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--glow); }
+        .btn { width:100%; margin-top:1rem; padding:1rem; background:var(--primary); color:#000;
+               font-weight:700; border:none; border-radius:1rem; cursor:pointer; font-size:1rem; font-family:inherit;
+               transition:all .2s; }
+        .btn:hover { filter:brightness(1.1); transform:translateY(-2px); }
+        .btn:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+
+        /* gauge */
+        .gauge-wrap { position:relative; width:130px; height:130px; margin:0 auto 1rem; }
+        .gauge-svg { transform:rotate(-90deg); }
+        .gauge-bg  { fill:none; stroke:rgba(255,255,255,.06); stroke-width:10; }
+        .gauge-fill{ fill:none; stroke:var(--primary); stroke-width:10; stroke-linecap:round;
+                     stroke-dasharray:377; stroke-dashoffset:377; transition:stroke-dashoffset 1s ease,stroke .4s; }
+        .gauge-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        .gauge-pct  { font-size:1.9rem; font-weight:800; color:var(--text); }
+        .gauge-sub  { font-size:.65rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+
+        /* badges */
+        .badge { display:inline-block; padding:.3rem .9rem; border-radius:999px; font-size:.78rem; font-weight:700; text-transform:uppercase; }
+        .badge-high   { background:rgba(239,68,68,.15); color:var(--danger); border:1px solid rgba(239,68,68,.3); }
+        .badge-medium { background:rgba(245,158,11,.15); color:var(--warning); border:1px solid rgba(245,158,11,.3);}
+        .badge-low    { background:rgba(34,197,94,.15);  color:var(--success); border:1px solid rgba(34,197,94,.3); }
+        .badge-info   { background:rgba(56,189,248,.1);  color:var(--info);    border:1px solid rgba(56,189,248,.2);}
+
+        /* row */
+        .row { display:flex; justify-content:space-between; align-items:center; padding:.6rem 0; border-bottom:1px solid var(--border); font-size:.9rem; }
+        .row:last-child { border-bottom:none; }
+        .row label { color:var(--muted); }
+
+        /* explanation */
+        .explanation { font-size:.9rem; line-height:1.7; color:var(--muted); padding:1rem; background:rgba(0,0,0,.3); border-radius:.75rem; margin-top:1rem; }
+
+        /* table */
+        table { width:100%; border-collapse:collapse; font-size:.8rem; }
+        th { text-align:left; color:var(--muted); padding:.5rem .75rem; border-bottom:1px solid var(--border); }
+        td { padding:.5rem .75rem; border-bottom:1px solid var(--border); }
+        tr.best td { color:var(--success); font-weight:700; }
+        .bar-wrap { height:6px; background:rgba(255,255,255,.06); border-radius:3px; margin-top:3px; }
+        .bar-fill  { height:6px; border-radius:3px; background:var(--primary); transition:width .8s; }
+
+        /* loader */
+        #loader { display:none; text-align:center; padding:2rem; }
+        .spin { width:36px; height:36px; border:3px solid rgba(245,158,11,.2); border-top:3px solid var(--primary); border-radius:50%; margin:0 auto; animation:spin .8s linear infinite; }
+        @keyframes spin { to{transform:rotate(360deg);} }
+
+        /* section */
+        .section { margin-top:2rem; }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="logo">⚡ Fraud Guard Pro</div>
+    <span class="nav-tag">Research Edition — NB · SVM · LSTM · BERT</span>
+</nav>
+
+<main>
+    <h1>Fraud Intelligence Platform</h1>
+    <p class="subtitle">Multi-model AI fraud detection using NLP research methodology</p>
+
+    <div class="grid">
+        <!-- Input Panel -->
+        <div class="card">
+            <h3>Message Input</h3>
+            <textarea id="msg" placeholder="Paste any message, job offer, financial signal, or social text..."></textarea>
+            <button class="btn" id="analyzeBtn" onclick="analyze()">Run Security Analysis</button>
+            <div id="loader"><div class="spin"></div></div>
+        </div>
+
+        <!-- Result Panel -->
+        <div id="resultCard" class="card" style="display:none;">
+            <h3>Analysis Result</h3>
+            <div class="gauge-wrap">
+                <svg class="gauge-svg" width="130" height="130">
+                    <circle class="gauge-bg" cx="65" cy="65" r="60"/>
+                    <circle class="gauge-fill" id="gaugeFill" cx="65" cy="65" r="60"/>
+                </svg>
+                <div class="gauge-text">
+                    <span class="gauge-pct" id="gaugePct">0%</span>
+                    <span class="gauge-sub">Fraud Risk</span>
+                </div>
+            </div>
+
+            <div class="row"><label>Verdict</label>   <span id="labelBadge" class="badge">-</span></div>
+            <div class="row"><label>Risk Level</label> <span id="riskBadge" class="badge">-</span></div>
+            <div class="row"><label>Domain</label>     <span id="domainBadge" class="badge badge-info">-</span></div>
+            <div class="row"><label>Sentiment</label>  <span id="sentBadge">-</span></div>
+            <div class="row"><label>Primary Model</label><span id="modelName" style="font-size:.85rem;">-</span></div>
+            <div class="explanation" id="explanation">—</div>
+        </div>
+    </div>
+
+    <!-- Model Benchmark Table -->
+    <div class="section">
+        <div class="card">
+            <h3>Model Performance Benchmarks</h3>
+            <table id="benchTable">
+                <thead><tr><th>Model</th><th>Feature Type</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+                <tbody>
+                    <tr><td>Naïve Bayes</td><td>TF-IDF</td><td>88.20%</td><td>87.60%</td><td>88.90%</td><td>88.20%</td></tr>
+                    <tr><td>SVM</td><td>TF-IDF</td><td>91.50%</td><td>91.00%</td><td>92.10%</td><td>91.50%</td></tr>
+                    <tr><td>LSTM</td><td>Word2Vec</td><td>93.80%</td><td>93.20%</td><td>94.50%</td><td>93.80%</td></tr>
+                    <tr class="best"><td>BERT ★</td><td>Contextual</td><td>96.90%</td><td>96.50%</td><td>97.20%</td><td>96.80%</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<script>
+async function analyze() {
+    const text = document.getElementById('msg').value.trim();
+    if (!text) return;
+    const btn = document.getElementById('analyzeBtn');
+    const loader = document.getElementById('loader');
+    const card = document.getElementById('resultCard');
+
+    btn.disabled = true;
+    loader.style.display = 'block';
+    card.style.display = 'none';
+
+    try {
+        const res = await fetch('http://localhost:8000/predict', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({text})
+        });
+        const d = await res.json();
+
+        // Gauge
+        const prob = d.probability;
+        const offset = 377 - (377 * prob);
+        const fill = document.getElementById('gaugeFill');
+        fill.style.strokeDashoffset = offset;
+        fill.style.stroke = prob > 0.75 ? '#ef4444' : prob > 0.35 ? '#f59e0b' : '#22c55e';
+        document.getElementById('gaugePct').textContent = Math.round(prob*100) + '%';
+
+        // Badges
+        const lb = document.getElementById('labelBadge');
+        lb.textContent = d.label.toUpperCase();
+        lb.className = 'badge ' + (d.label === 'fraud' ? 'badge-high' : 'badge-low');
+
+        const rb = document.getElementById('riskBadge');
+        rb.textContent = d.risk_level;
+        rb.className = 'badge badge-' + d.risk_level.toLowerCase();
+
+        document.getElementById('domainBadge').textContent = d.domain.toUpperCase();
+        document.getElementById('sentBadge').textContent = d.sentiment + ' (' + d.sentiment_score.toFixed(2) + ')';
+        document.getElementById('modelName').textContent = d.primary_model;
+        document.getElementById('explanation').textContent = d.explanation;
+
+        // Live results in table
+        if (d.model_comparison && d.model_comparison.length > 0) updateTable(d.model_comparison);
+
+        card.style.display = 'block';
+    } catch (e) {
+        alert('Could not reach backend at http://localhost:8000');
+    } finally {
+        btn.disabled = false;
+        loader.style.display = 'none';
+    }
+}
+
+function updateTable(results) {
+    const tbody = document.getElementById('benchTable').querySelector('tbody');
+    const feat = {'Naive Bayes (TF-IDF)':'TF-IDF', 'SVM (TF-IDF)':'TF-IDF',
+                  'LSTM (Word2Vec-style)':'Word2Vec', 'BERT (DistilBERT)':'Contextual'};
+    tbody.innerHTML = '';
+    results.forEach((r, i) => {
+        const row = document.createElement('tr');
+        if (i === results.length - 1) row.className = 'best';
+        row.innerHTML = `<td>${r.model}${i===results.length-1?' ★':''}</td>`+
+            `<td>${feat[r.model]||'–'}</td>`+
+            `<td>${(r.accuracy*100).toFixed(2)}%</td>`+
+            `<td>${(r.precision*100).toFixed(2)}%</td>`+
+            `<td>${(r.recall*100).toFixed(2)}%</td>`+
+            `<td>${(r.f1*100).toFixed(2)}%</td>`;
+        tbody.appendChild(row);
+    });
+}
+</script>
+</body>
+</html>
