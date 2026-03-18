@@ -9,8 +9,15 @@ Methodology:
   - Class-weighting for LSTM/BERT
 """
 
-import torch
-import torch.nn as nn
+try:
+    import torch
+    import torch.nn as nn
+    TORCH_AVAILABLE = True
+except ImportError:
+    torch = None  # type: ignore
+    nn = None     # type: ignore
+    TORCH_AVAILABLE = False
+
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.svm import LinearSVC
 from sklearn.calibration import CalibratedClassifierCV
@@ -42,18 +49,22 @@ class SVMModel:
         return self.clf.predict_proba(X)
 
 # ── LSTM (PyTorch) ────────────────────────────────────────────────────────────
-class _LSTMNet(nn.Module):
-    def __init__(self, vocab_size, embed_dim=64, hidden_dim=128):
-        super().__init__()
-        self.embed = nn.Embedding(vocab_size, embed_dim, padding_idx=0)
-        self.lstm = nn.LSTM(embed_dim, hidden_dim, batch_first=True)
-        self.drop = nn.Dropout(0.3)
-        self.fc = nn.Linear(hidden_dim, 1)
+if TORCH_AVAILABLE:
+    class _LSTMNet(nn.Module):
+        def __init__(self, vocab_size, embed_dim=64, hidden_dim=128):
+            super().__init__()
+            self.embed = nn.Embedding(vocab_size, embed_dim, padding_idx=0)
+            self.lstm = nn.LSTM(embed_dim, hidden_dim, batch_first=True)
+            self.drop = nn.Dropout(0.3)
+            self.fc = nn.Linear(hidden_dim, 1)
 
-    def forward(self, x):
-        e = self.embed(x)
-        _, (h, _) = self.lstm(e)
-        return self.fc(self.drop(h[-1])).squeeze(-1)
+        def forward(self, x):
+            e = self.embed(x)
+            _, (h, _) = self.lstm(e)
+            return self.fc(self.drop(h[-1])).squeeze(-1)
+else:
+    class _LSTMNet:  # type: ignore
+        pass
 
 class LSTMModel:
     """
@@ -67,7 +78,7 @@ class LSTMModel:
         self.max_len = max_len
         self.word2idx: dict = {}
         self.net: _LSTMNet | None = None
-        self.device = torch.device('cpu')  # GTX 1650 can be used if CUDA available
+        self.device = torch.device('cpu') if TORCH_AVAILABLE else None
 
     def _build_vocab(self, texts):
         idx = 1
@@ -86,6 +97,8 @@ class LSTMModel:
         return torch.tensor(seqs, dtype=torch.long)
 
     def train(self, texts, y, class_weights=None):
+        if not TORCH_AVAILABLE:
+            raise RuntimeError("torch is not installed. Cannot train LSTM.")
         self._build_vocab(texts)
         self.net = _LSTMNet(len(self.word2idx) + 1).to(self.device)
         
@@ -150,7 +163,7 @@ class BERTModel:
         self.epochs = epochs
         self.batch_size = batch_size
         self.max_len = max_len
-        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu') if TORCH_AVAILABLE else None
         self._loaded = False
         self.model_name = 'distilbert-base-uncased'
         self.tokenizer = None
